@@ -1,0 +1,18 @@
+# Settings files can hold private values; only the examples are shared
+.env*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Next.js
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local data: cases, logs, saved official documents
+ai/var/
+ai/data/raw/
