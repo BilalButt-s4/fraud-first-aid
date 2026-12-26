@@ -11,7 +11,7 @@ money is stolen from their bank account.
 
 | Stage | What it adds | Status |
 |---|---|---|
-| 1 | Project structure, health check, first call to Qwen | In progress |
+| 1 | Project structure, health check, first call to Qwen | Done |
 | 2 | Official rules in ChromaDB, with search | Planned |
 | 3 | LangGraph agent and its tools | Planned |
 | 4 | Screens connected to the agent | Planned |
@@ -47,7 +47,7 @@ You need Node.js 26, Python 3.13 and [Ollama](https://ollama.com) 0.31.2 or newe
 ollama pull qwen3.5:9b
 ```
 
-If your graphics card has 8 GB or less, `qwen3.5:4b` may be faster.
+If your graphics card has less than 8 GB, try `qwen3.5:4b`.
 
 **2. Start the AI service**
 
@@ -93,3 +93,20 @@ From the `web` folder:
 ```powershell
 npm.cmd run build
 ```
+
+## Measured results (Stage 1)
+
+`try_qwen` with `qwen3.5:9b` on a laptop with an RTX 5060 (8 GB) and 15 GB RAM:
+
+| Check | Result |
+|---|---|
+| Where the model runs | 87% graphics card, 13% processor |
+| First answer, including loading the model | 10.9 s |
+| Later short answers | 0.7 to 1.3 s |
+| JSON output and tool choice | Both work |
+
+**Known problem:** Urdu needs care. Asked in Urdu what a bank complaint number
+is, `qwen3.5:9b` described a phone number for making complaints, and
+`qwen3.5:4b` described a number that comes with the account or card. Both read
+well but miss the meaning: a reference number for tracking a complaint. Urdu
+answers will be tested separately.
